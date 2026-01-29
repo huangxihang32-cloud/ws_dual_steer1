@@ -1,0 +1,118 @@
+#Standard Parameters
+frequency: 100                           #滤波器产生状态估计的实值频率，单位为Hz。
+sensor_timeout: 0.02                     #实际值周期，以秒为单位，在此之后，我们认为任何传感器都超时了。在这种情况下，我们在不校正EKF的情况下对其进行预测循环。这个参数可以被认为是滤波器产生新输出的最小频率的倒数。
+two_d_mode: true                         #机器人是否在二维平面中运行
+#map_frame: map                          #地图坐标系
+odom_frame: odom                         #里程计坐标系
+base_link_frame: base_footlink           #机器人基坐标系
+base_link_frame_output: base_footlink    #默认为base_link_frame
+world_frame: odom                        #世界坐标系
+transform_time_offset: 0.0               #有些软件包要求您的转换在未来有一个小的时间偏移。该参数的值将添加到robot_localization中状态估计节点生成的map->odom,或odom->base_link变换的时间戳中。
+transform_timeout: 0.0                   #转换超时时间,默认为0
+
+#使用的传感器话题
+imu0: /imu
+odom0: /odom
+
+#筛选传感器数据
+odom0_config: [false, false, false,
+               false, false, true,
+               true,  true,  false,
+               false, false, false,
+               false, false, false]
+imu0_config: [false, false, false,
+              false, false, false,
+              false, false, false,
+              false, false, true,
+              true,  true,  false]
+
+#调整每个传感器的回调队列大小,可以合并更新周期之间到达的所有测量值
+odom0_queue_size: 1
+imu0_queue_size: 1
+
+# 将位姿信息转换为速度信息,如果传感器传感器中有两个位姿信息则将较不准确的转换为速度信息可以较好改善其效果
+odom0_differential: true
+imu0_differential: false
+
+# 如果该参数设置为true，则来自该传感器的任何测量值将相对于从该传感器接收的第一个测量值进行融合。例如，如果您希望状态估计始终从（0,0,0）开始，并且滚转、俯仰和偏航值为（0,0,0），则此选项非常有用。它类似于_differential参数，但我们总是删除时间t−1的测量，而不是删除时间0的测量，并且测量不会转换为速度。
+odom0_relative: true
+imu0_relative: false
+
+imu0_remove_gravitational_acceleration: true  #在融合加速度测量之前是否从加速度测量中去除由于重力引起的加速度。
+gravitational_acceleration: 9.80665           #从IMU的线性加速度数据中删除的重力引起的Z中的加速度。默认值为9.80665（m/s ^2）
+# initial_state: [0.0,  0.0,  0.0,
+#                 0.0,  0.0,  0.0,
+#                 0.0,  0.0,  0.0,
+#                 0.0,  0.0,  0.0,
+#                 0.0,  0.0,  0.0]            #使用指定的状态启动筛选器。
+publish_tf: true                              #如果为true，则状态估计节点将发布从world_frame参数指定的帧到base_link_frame参指定的帧的变换。默认为true。
+publish_acceleration: false                   #如果为true，则状态估计节点将发布线性加速度状态。默认为false
+permit_corrected_publication: false           #当状态估计节点在时间t发布状态，但随后接收到时间戳＜t的测量时，它们重新发布具有与先前发布相同的时间戳的校正状态。将此参数设置为false将禁用该行为。默认为false。 
+print_diagnostics: true                       #如果为true，则状态估计节点将向/dediagnostics主题发布诊断消息。这对于调试配置和传感器数据非常有用。 
+
+#Advanced Parameters
+use_control: false                          #如果为true，则状态估计节点将侦听几何_msgs/Twist消息的cmd_vel主题，并使用该主题生成加速项。这个术语随后被用于机器人的状态预测。在给定状态变量的收敛即使有少量滞后也会导致应用程序出现问题的情况下（例如，旋转过程中的LIDAR偏移），这一点尤其有用。默认为false。
+stamped_control: false                      #如果为true并且use_control也为true，则查找geometry_msgs/TwistStamped消息，而不是geometry_msgs/Twist消息。 
+control_timeout: 0.1                        #如果use_control设置为true，并且在以秒为单位的这段时间内没有接收到控制命令，则停止应用基于控制的加速度项。
+control_config: [true,  true, false, false, false, true]   #控制cmd_vel消息中的哪些变量用于状态预测。值的顺序为X、Y、Z、滚转、俯仰和偏航。仅当use_control设置为true时使用。
+acceleration_limits: [0.38, 0.38, 0.0, 0.0, 0.0, 5]        #你的机器人在每个维度上的加速速度有多快
+deceleration_limits: [0.38, 0.38, 0.0, 0.0, 0.0, 5]        #你的机器人在每个维度上减速的速度有多快
+acceleration_gains: [0.3, 0.8, 0.0, 0.0, 0.0, 4]         #如果你的机器人不能立即达到其加速度极限，那么可以用这些增益来控制允许的变化。
+deceleration_gains: [0.3, 0.8, 0.0, 0.0, 0.0, 4]         #如果你的机器人不能立即达到减速极限，那么可以用这些增益来控制允许的变化
+
+smooth_lagged_data: true                                     #如果您的任何传感器产生的数据的时间戳早于最近的过滤器更新（更清楚地说，如果您有滞后传感器数据源），则将此参数设置为true将使过滤器在接收到滞后数据后能够恢复到滞后测量前的最后状态，然后处理所有测量，直到当前时间。这对于来自需要大量使用CPU来生成姿态估计的节点（例如，激光扫描匹配器）的测量尤其有用，因为它们经常落后于当前时间。
+history_length: 0.11                                         #如果smooth_lagge_data设置为true，则此参数指定过滤器将保留其状态和测量历史记录的秒数。这个值应该至少与滞后测量值和当前时间之间的时间增量一样大。
+
+#如果为true，则设置tcpNoDelay传输提示。有一些证据表明，Nagle的算法与大型消息类型的及时接收有关，例如nav_msgs/Odometry消息。将输入设置为true将禁用该订阅者的Nagle算法。默认为false。
+odom0_nodelay: false
+imu0_nodelay: false
+
+#如果您的数据存在异常值，请使用这些阈值设置（表示为Mahalanobis距离）来控制允许传感器测量距离当前车辆状态的距离。如果未指定，则每个阈值都默认为numeric_limits＜double＞：：max（）。
+    # ~odomN_pose_rejection_threshold
+    # odomN_twist_rejection_threshold
+    # poseN_rejection_threshold
+    # twistN_rejection_threshold
+    # imuN_pose_rejection_threshold
+    # imuN_angular_velocity_rejection_threshold
+    # imuN_linear_acceleration_rejection_threshold
+
+debug: false              #用于指定是否在调试模式下运行的布尔标志。警告：将此设置为true将生成大量数据。数据将写入debug_out_file参数的值。默认为false。
+# debug_out_file: 
+
+#过程噪声协方差，通常表示为Q，用于对滤波算法的预测阶段的不确定性进行建模。它可能很难调整，并且已经作为一个参数公开，以便于自定义。这个参数可以单独使用，但通过调整它可以获得更好的结果。通常，Q值相对于输入消息中给定变量的方差越大，滤波器收敛到测量值的速度就越快。
+process_noise_covariance: [0.1,  0,    0,    0,    0,    0,    0,     0,     0,    0,    0,    0,    0,    0,    0,
+                           0,    0.1,  0,    0,    0,    0,    0,     0,     0,    0,    0,    0,    0,    0,    0,
+                           0,    0,    0.1,  0,    0,    0,    0,     0,     0,    0,    0,    0,    0,    0,    0,
+                           0,    0,    0,    0.1,  0,    0,    0,     0,     0,    0,    0,    0,    0,    0,    0,
+                           0,    0,    0,    0,    0.1,  0,    0,     0,     0,    0,    0,    0,    0,    0,    0,
+                           0,    0,    0,    0,    0,    0.1,  0,     0,     0,    0,    0,    0,    0,    0,    0,
+                           0,    0,    0,    0,    0,    0,    0.1,   0,     0,    0,    0,    0,    0,    0,    0,
+                           0,    0,    0,    0,    0,    0,    0,     0.1,   0,    0,    0,    0,    0,    0,    0,
+                           0,    0,    0,    0,    0,    0,    0,     0,     0.1,  0,    0,    0,    0,    0,    0,
+                           0,    0,    0,    0,    0,    0,    0,     0,     0,    0.1,  0,    0,    0,    0,    0,
+                           0,    0,    0,    0,    0,    0,    0,     0,     0,    0,    0.1,  0,    0,    0,    0,
+                           0,    0,    0,    0,    0,    0,    0,     0,     0,    0,    0,    0.1,  0,    0,    0,
+                           0,    0,    0,    0,    0,    0,    0,     0,     0,    0,    0,    0,    0.1,  0,    0,
+                           0,    0,    0,    0,    0,    0,    0,     0,     0,    0,    0,    0,    0,    0.1,  0,
+                           0,    0,    0,    0,    0,    0,    0,     0,     0,    0,    0,    0,    0,    0,    0.1]
+#如果为true，将根据机器人的速度动态缩放process_noise_covariance。这很有用，例如，当你希望机器人的估计误差协方差在机器人静止时停止增长时。默认为false。 
+dynamic_process_noise_covariance: true
+#估计协方差，通常表示为P，定义了当前状态估计中的误差。该参数允许用户设置矩阵的初始值，这将影响滤波器收敛的速度。例如，如果用户将位置[0,0]处的值设置为一个非常小的值，例如1e-12，然后尝试将X位置的测量值与X的高方差值融合，则滤波器“信任”这些测量值的速度将非常慢，并且收敛所需的时间将增加。同样，用户应该注意这个参数。当仅融合速度数据（例如，没有绝对姿态信息）时，用户可能不想将绝对姿态变量的初始协方差值设置为大的数字。这是因为这些误差将在没有限制的情况下增长（由于缺乏减少误差的绝对姿态测量），并且以大值开始它们将不利于状态估计。
+initial_estimate_covariance: [1e-9, 0,    0,    0,    0,    0,    0,    0,    0,    0,     0,     0,     0,    0,    0,
+                              0,    1e-9, 0,    0,    0,    0,    0,    0,    0,    0,     0,     0,     0,    0,    0,
+                              0,    0,    1e-9, 0,    0,    0,    0,    0,    0,    0,     0,     0,     0,    0,    0,
+                              0,    0,    0,    1e-9, 0,    0,    0,    0,    0,    0,     0,     0,     0,    0,    0,
+                              0,    0,    0,    0,    1e-9, 0,    0,    0,    0,    0,     0,     0,     0,    0,    0,
+                              0,    0,    0,    0,    0,    1e-9, 0,    0,    0,    0,     0,     0,     0,    0,    0,
+                              0,    0,    0,    0,    0,    0,    1e-9, 0,    0,    0,     0,     0,     0,    0,    0,
+                              0,    0,    0,    0,    0,    0,    0,    1e-9, 0,    0,     0,     0,     0,    0,    0,
+                              0,    0,    0,    0,    0,    0,    0,    0,    1e-9, 0,     0,     0,     0,    0,    0,
+                              0,    0,    0,    0,    0,    0,    0,    0,    0,    1e-9,  0,     0,     0,    0,    0,
+                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,     1e-9,  0,     0,    0,    0,
+                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,     0,     1e-9,  0,    0,    0,
+                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,     0,     0,     1e-9, 0,    0,
+                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,     0,     0,     0,    1e-9, 0,
+                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,     0,     0,     0,    0,    1e-9]
+reset_on_time_jump: true       #如果设置为true并且ros：：Time:：isSimTime（）为true，则当在某个主题上检测到时间跳回时，过滤器将重置为未初始化状态。这在处理bag数据时非常有用，因为可以在不重新启动节点的情况下重新启动bag。
+# predict_to_current_time:     #如果设置为true，过滤器将预测并校正到最近测量的时间（默认情况下），但现在也将预测到当前时间步长。
+# disabled_at_startup:         #如果设置为true，将不会在启动时运行筛选器。

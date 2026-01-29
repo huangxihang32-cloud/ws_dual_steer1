@@ -1,0 +1,6 @@
+steer_wheel:
+  rear_steer_center_length: 0.176776695
+  rear_steer_regular_angle: 0.785398163
+  front_steer_center_length: 0.176776695
+  front_steer_regular_angle: 0.785398163
+  steer_wheels_radius: 0.0725

@@ -1,0 +1,13 @@
+<launch>
+    <!-- 将xacro转为urdf文件并以参数形式传入参数服务器(robot_description) -->
+    <param name="robot_description" command="$(find xacro)/xacro $(find modeling)/xacro/mycar.xacro" />
+    
+    <!-- 启动rviz -->
+    <node pkg="rviz" type="rviz" name="rviz" args="-d $(find modeling)/rviz.rviz" />
+
+    <!-- 必须启动关节和机器人状态发布节点 -->
+    <!-- <node pkg="joint_state_publisher" type="joint_state_publisher" name="joint_state_publisher" output="screen" /> -->
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher" output="screen" />
+    <!-- 关节运动控制节点，可以用来检测关节是否正常，但是对仿真或真实环境机器运动没什么作用 -->
+    <!-- <node pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" name="joint_state_publisher_gui" output="screen" /> -->
+</launch>

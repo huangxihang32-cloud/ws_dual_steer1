@@ -1,0 +1,4 @@
+<launch>
+    <arg name="filename" value="$(find modeling)/map/map1" />
+    <node pkg="map_server" type="map_saver" name="map_saver" args="-f $(arg filename)" />
+</launch>

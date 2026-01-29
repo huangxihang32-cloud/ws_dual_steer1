@@ -1,0 +1,8 @@
+prefix=/media/hzw/CHIPFANCIER/ros/new/new/ws_dual_steer1/devel
+
+Name: fdilink_ahrs
+Description: Description of fdilink_ahrs
+Version: 0.0.1
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: message_runtime

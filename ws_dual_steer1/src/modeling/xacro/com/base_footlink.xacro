@@ -1,0 +1,39 @@
+<robot name="dual_steering_wheel" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- 定义底盘参数 -->
+    <xacro:property name="base_link_length" value="0.8" />   <!-- 底盘长度 -->
+    <xacro:property name="base_link_wide" value="0.8" />     <!-- 底盘宽度 -->
+    <xacro:property name="base_link_high" value="0.2" />     <!-- 底盘高度 -->
+    <xacro:property name="steering_gear_radius" value="0.15" /> <!-- 舵轮齿轮半径 -->
+    <xacro:property name="steering_gear_length" value="0.03" />  <!-- 舵轮齿轮长度 -->
+    <xacro:property name="steering_wheels_radius" value="0.0725" /> <!-- 舵轮轮子半径 -->
+    <xacro:property name="steering_wheels_length" value="0.04" />  <!-- 舵轮轮子长度 -->
+    <xacro:property name="support_shank_radius" value="${steering_wheels_length/2}" />   <!-- 支撑轮连接杆半径 -->
+    <xacro:property name="support_shank_length" value="${steering_gear_length}" />    <!-- 支撑轮连接杆长度 -->
+    <xacro:property name="support_wheels_radius" value="${steering_wheels_radius}" />   <!-- 支撑轮半径 -->
+    <xacro:property name="support_wheels_length" value="${steering_wheels_length}" />    <!-- 支撑轮长度 -->
+    <xacro:property name="radar_high" value="0.04" />          <!-- 雷达长度 -->
+    <xacro:property name="radar_radius" value="0.03" />        <!-- 雷达半径 -->
+    <xacro:property name="RIDE_EIGHT" value="0.05" />       <!-- 底盘离地高度 -->
+    <xacro:property name="pi" value="3.14159265359" />         <!-- pi -->
+    <xacro:property name="imu_lenght" value="0.05" />         <!-- imu长 -->
+    <xacro:property name="imu_wide" value="0.04" />         <!-- imu宽 -->
+    <xacro:property name="imu_high" value="0.02" />         <!-- imu高 -->
+    <xacro:property name="m_base_link" value="10" />         <!-- 底盘质量 -->
+    <xacro:property name="m_steering_wheels" value="40" />         <!-- 舵轮质量 -->
+    <xacro:property name="m_steering_gear" value="10" />         <!-- 舵轮齿轮质量 -->
+    <xacro:property name="m_support_wheels" value="1.2" />         <!-- 支撑轮质量 -->
+    <xacro:property name="m_support_shank" value="0.3" />         <!-- 支撑轮连接杆质量 -->
+    <xacro:property name="m_radar" value="0.3" />         <!-- 雷达质量 -->
+    <xacro:property name="m_imu" value="0.3" />         <!-- 雷达质量 -->
+
+    <!-- 建立基点连杆 -->
+    <link name="base_footlink">
+        <visual> <!-- 外貌标签 -->
+            <geometry> <!-- 形状标签 -->
+                <sphere radius="0.00001" /> <!-- 圆柱标签 -->
+            </geometry>
+        </visual>
+    </link>
+
+</robot>

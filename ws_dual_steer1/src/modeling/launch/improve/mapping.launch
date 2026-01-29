@@ -1,0 +1,9 @@
+<launch>
+
+    <!-- 启动基本仿真功能 -->
+    <include file="$(find modeling)/launch/improve/gazebo.launch" />
+    <!-- 启动建图功能 -->
+    <!-- <include file="$(find modeling)/launch/com/gmapping.launch" /> -->
+    <include file="$(find cartographer_ros)/launch/dual_steering_wheel/map1.launch" />
+
+</launch>

@@ -1,0 +1,8 @@
+prefix=/media/hzw/CHIPFANCIER/ros/new/new/ws_dual_steer1/devel
+
+Name: nav_core
+Description: Description of nav_core
+Version: 1.17.3
+Cflags: -I/media/hzw/CHIPFANCIER/ros/new/new/ws_dual_steer1/src/Dowmload_FeaturePack/navigation-noetic-devel/nav_core/include
+Libs: -L${prefix}/lib 
+Requires: std_msgs geometry_msgs tf2_ros costmap_2d

@@ -1,0 +1,37 @@
+<robot name="dual_steering_wheel" xmlns:xacro="http://www.ros.org/wiki/xacro">
+     <xacro:macro name="steering_gear_joint_trans" params="joint_name">
+          <transmission name="${joint_name}_tran">      <!-- 添加传动接口，并不一定需要 -->
+               <type>transmission_interface/SimpleTransmission</type>    <!-- 传动类型，共三类，此处为简单减速器接口 -->
+               <joint name="${joint_name}">  <!--关节名称-->
+                    <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface> <!-- 硬件接口，此处的类型应填ros_controla硬件接口类型 -->
+               </joint>
+               <actuator name="${joint_name}_motor">
+                    <mechanicalReduction>1</mechanicalReduction> <!-- 传动比 -->
+               </actuator>
+          </transmission>
+     </xacro:macro>
+
+     <xacro:macro name="steering_wheel_joint_trans" params="joint_name">
+          <transmission name="${joint_name}_tran">
+               <type>transmission_interface/SimpleTransmission</type>
+               <joint name="${joint_name}">
+                    <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+               </joint>
+               <actuator name="${joint_name}_motor">
+                    <mechanicalReduction>1</mechanicalReduction>
+               </actuator>
+          </transmission>
+     </xacro:macro>
+
+     <xacro:steering_gear_joint_trans joint_name="rear_steer_gear_joint" />
+     <xacro:steering_gear_joint_trans joint_name="front_steer_gear_joint" />
+     <xacro:steering_wheel_joint_trans joint_name="rear_steer_wheel_joint" />
+     <xacro:steering_wheel_joint_trans joint_name="front_steer_wheel_joint" />
+
+     <gazebo>
+          <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
+               <robotNamespace>/</robotNamespace>
+          </plugin>
+     </gazebo>
+
+</robot>

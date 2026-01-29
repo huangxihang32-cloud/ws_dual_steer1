@@ -1,0 +1,10 @@
+\subsubsection usage Usage
+\verbatim
+<node name="motion_control" pkg="modeling" type="motion_control">
+  <param name="pid_locat_Kp" type="double" value="1.0" />
+  <param name="pid_locat_Ki" type="double" value="0.001" />
+  <param name="pid_direct_Kp" type="double" value="1.0" />
+  <param name="pid_direct_Ki" type="double" value="0.0005" />
+</node>
+\endverbatim
+

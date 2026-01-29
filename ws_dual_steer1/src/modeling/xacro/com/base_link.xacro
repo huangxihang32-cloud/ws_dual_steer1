@@ -1,0 +1,32 @@
+<robot name="dual_steering_wheel" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- 建立底盘连杆 -->
+    <link name="base_link">
+        <visual> <!-- 外貌标签 -->
+            <geometry> <!-- 形状标签 -->
+                <box size="${base_link_length} ${base_link_wide} ${base_link_high}" /> <!-- 矩形标签 -->
+            </geometry>
+
+            <origin xyz="0 0 0" rpy="0 0 ${-pi/2}" /> <!-- 连杆偏移标签（设置连杆位置中心） -->
+        </visual>
+        <collision>
+            <geometry> <!-- 形状标签 -->
+                <box size="${base_link_length} ${base_link_wide} ${base_link_high}" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 ${-pi/2}" />
+        </collision>
+        <xacro:Box_inertial_matrix m="${m_base_link}" l="${base_link_length}" w="${base_link_wide}" h="${base_link_high}" />
+    </link>
+
+    <!-- 建立底盘与位置基点的连接关节 -->
+    <joint name="base_joint" type="fixed"> <!-- 关节标签 -->
+        <parent link="base_footlink" /> <!-- 父级标签 -->
+        <child link="base_link" /> <!-- 子级标签 -->
+        <origin xyz="0 0 ${RIDE_EIGHT+base_link_high/2}" rpy="0 0 0" /> <!-- 偏移量标签 -->
+    </joint>
+
+    <gazebo reference="base_link">
+        <material>Gazebo/White</material>
+    </gazebo>
+
+</robot>

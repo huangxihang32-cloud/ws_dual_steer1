@@ -1,0 +1,20 @@
+obstacle_layer:                 #配置障碍物图层
+  enabled: true                 #是否启用该层
+  combination_method: 1         #只能设置为0或1，用来更新地图上的代价值，一般设置为1;使更改obstacle_layer处理来自其以外层的传入数据的行为。可能的值为“Overwrite”（0）、“Maximum”（1）和“Nothing”（99）。“覆盖”只是覆盖下面的数据，即不使用它们。“最大”是你大多数时候想要的。它最大限度地利用obtacle_layer或传入数据中提供的内容。“Nothing”根本不会更改传入的数据。请注意，这会极大地影响成本图的行为，具体取决于您对track_unkown_space的设置。
+  track_unknown_space: true     #如果为false，则每个像素具有两种状态之一：致命障碍或自由。如果为true，则每个像素都有三种状态之一：致命障碍、自由或未知。
+  obstacle_range: 5            #使用传感器数据将障碍物插入成本图的最大范围（以米为单位）
+  raytrace_range: 5            #使用传感器数据从地图上光线追踪障碍物的最大范围（以米为单位）
+  observation_sources: laser_scan_sensor   #由空格分隔的观测源名称列表，这定义了下面定义的每个<source_name>命名空间
+  laser_scan_sensor: {                     #与observation_sources应保持一样
+    sensor_frame: radar,                   #传感器原点坐标系
+    data_type: LaserScan,                  #与主题相关的数据类型，目前仅支持“PointCloud”、“PointCloud2”和“LaserScan”
+    topic: /scan,                          #此源的传感器数据所在的话题。默认为源的名称。
+    marking: true,                         #是否应将观察结果用于标记障碍物
+    clearing: true                         #观察结果是否应用于清除自由空间
+  }
+ 
+inflation_layer:                           #膨胀层，用于在障碍物外标记一层危险区域，在路径规划时需要避开该危险区域
+  enabled: true                            #是否启用该层;
+ 
+static_layer:                              #静态地图层，即SLAM中构建的地图层
+  enabled: true                            #是否启用该地图层;

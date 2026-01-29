@@ -1,0 +1,5 @@
+<robot name="dual_steering_wheel" xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:include filename="radar.xacro" />
+    <xacro:include filename="tran.xacro" />
+    <xacro:include filename="imu.xacro" />
+</robot>

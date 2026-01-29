@@ -1,0 +1,65 @@
+<robot name="dual_steering_wheel" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:macro name="support_wheel_set" params="wheel_name wheel_num"> <!--  -->
+        <!-- 建立连接杆 -->
+        <link name="${wheel_name}_shank">
+            <visual> <!-- 外貌标签 -->
+                <geometry> <!-- 形状标签 -->
+                    <cylinder radius="${support_shank_radius}" length="${support_shank_length}" /> <!-- 圆柱标签 -->
+                </geometry>
+
+                <origin xyz="0 0 0" rpy="0 0 0" /> <!-- 连杆偏移标签（设置连杆位置中心） -->
+            </visual>
+            <collision>
+                <geometry> <!-- 形状标签 -->
+                    <cylinder radius="${support_shank_radius}" length="${support_shank_length}" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+            </collision>
+            <xacro:cylinder_inertial_matrix m="${m_support_shank}" r="${support_shank_radius}" h="${support_shank_length}" />
+        </link>
+        <!-- 建立轮子 -->
+        <link name="${wheel_name}_wheel">
+            <visual> <!-- 外貌标签 -->
+                <geometry> <!-- 形状标签 -->
+                    <cylinder radius="${support_wheels_radius}" length="${support_wheels_length}" /> <!-- 圆柱标签 -->
+                </geometry>
+
+                <origin xyz="0 0 0" rpy="${pi/2} 0 0" /> <!-- 连杆偏移标签（设置连杆位置中心） -->
+            </visual>
+            <collision>
+                <geometry> <!-- 形状标签 -->
+                    <cylinder radius="${support_wheels_radius}" length="${support_wheels_length}" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="${pi/2} 0 0" />
+            </collision>
+            <xacro:cylinder_inertial_matrix m="${m_support_wheels}" r="${support_wheels_radius}" h="${support_wheels_length}" />
+        </link>
+
+        <!-- 建立齿轮与底盘的连接关节 -->
+        <joint name="${wheel_name}_shank_joint" type="fixed"> <!-- 关节标签 -->
+            <parent link="base_link" /> <!-- 父级标签 -->
+            <child link="${wheel_name}_shank" /> <!-- 子级标签 -->
+            <origin xyz="${wheel_num*(base_link_length/2-steering_gear_radius)} ${wheel_num*(base_link_wide/2-steering_gear_radius)} ${-(base_link_high/2+RIDE_EIGHT-(support_wheels_radius*2+support_shank_length/2))}" rpy="0 0 0" /> <!-- 偏移量标签 -->
+            <axis xyz="0 0 1" />
+        </joint>
+        <!-- 建立轮子与齿轮的连接关节 -->
+        <joint name="${wheel_name}_wheel_joint" type="fixed"> <!-- 关节标签 -->
+            <parent link="${wheel_name}_shank" /> <!-- 父级标签 -->
+            <child link="${wheel_name}_wheel" /> <!-- 子级标签 -->
+            <origin xyz="0 0 ${-(support_wheels_radius+support_shank_length/2)}" rpy="0 0 0" /> <!-- 偏移量标签 -->
+            <axis xyz="0 1 0" />
+        </joint>
+
+        <gazebo reference="${wheel_name}_shank">
+            <material>Gazebo/Black</material>
+        </gazebo>
+        <gazebo reference="${wheel_name}_wheel">
+            <material>Gazebo/Black</material>
+        </gazebo>
+    </xacro:macro>
+
+    <xacro:support_wheel_set wheel_name="front_support" wheel_num="1" />
+    <xacro:support_wheel_set wheel_name="rear_support" wheel_num="-1" />
+
+</robot>

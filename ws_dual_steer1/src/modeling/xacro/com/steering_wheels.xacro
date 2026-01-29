@@ -1,0 +1,68 @@
+<robot name="dual_steering_wheel" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:macro name="steering_wheel_set" params="wheel_name wheel_num">
+        <!-- 建立齿轮 -->
+        <link name="${wheel_name}_gear">
+            <visual> <!-- 外貌标签 -->
+                <geometry> <!-- 形状标签 -->
+                    <cylinder radius="${steering_gear_radius}" length="${steering_gear_length}" /> <!-- 圆柱标签 -->
+                </geometry>
+
+                <origin xyz="0 0 0" rpy="0 0 0" /> <!-- 连杆偏移标签（设置连杆位置中心） -->
+            </visual>
+            <collision>
+                <geometry> <!-- 形状标签 -->
+                    <cylinder radius="${steering_gear_radius}" length="${steering_gear_length}" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+            </collision>
+            <xacro:cylinder_inertial_matrix m="${m_steering_gear}" r="${steering_gear_radius}" h="${steering_gear_length}" />
+        </link>
+        <!-- 建立轮子 -->
+        <link name="${wheel_name}_wheel">
+            <visual> <!-- 外貌标签 -->
+                <geometry> <!-- 形状标签 -->
+                    <cylinder radius="${steering_wheels_radius}" length="${steering_wheels_length}" /> <!-- 圆柱标签 -->
+                </geometry>
+
+                <origin xyz="0 0 0" rpy="${pi/2} 0 0" /> <!-- 连杆偏移标签（设置连杆位置中心） -->
+            </visual>
+            <collision>
+                <geometry> <!-- 形状标签 -->
+                    <cylinder radius="${steering_wheels_radius}" length="${steering_wheels_length}" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="${pi/2} 0 0" />
+            </collision>
+            <xacro:cylinder_inertial_matrix m="${m_steering_wheels}" r="${steering_wheels_radius}" h="${steering_wheels_length}" />
+        </link>
+
+        <!-- 建立齿轮与底盘的连接关节 -->
+        <joint name="${wheel_name}_gear_joint" type="revolute"> <!-- 关节标签 -->
+            <parent link="base_link" /> <!-- 父级标签 -->
+            <child link="${wheel_name}_gear" /> <!-- 子级标签 -->
+            <origin xyz="${wheel_num*(base_link_length/2-steering_gear_radius)} ${-wheel_num*(base_link_wide/2-steering_gear_radius)} ${-(base_link_high/2+RIDE_EIGHT-(steering_wheels_radius*2+steering_gear_length/2))}" rpy="0 0 0" /> <!-- 偏移量标签 -->
+            <axis xyz="0 0 1" /> <!-- 转轴 -->
+            <limit effort="13" velocity="5" lower="-2.443460911" upper="2.443460911" />  <!-- 硬件限制 -->
+            <!-- <safety_controller k_velocity="3" k_position="8.602150538" soft_lower_limit="-2.243460911" soft_upper_limit="2.243460911" /> -->
+        </joint>
+        <!-- 建立轮子与齿轮的连接关节 -->
+        <joint name="${wheel_name}_wheel_joint" type="continuous"> <!-- 关节标签 -->
+            <parent link="${wheel_name}_gear" /> <!-- 父级标签 -->
+            <child link="${wheel_name}_wheel" /> <!-- 子级标签 -->
+            <origin xyz="0 0 ${-(steering_gear_length/2+steering_wheels_radius)}" rpy="0 0 0" /> <!-- 偏移量标签 -->
+            <axis xyz="0 1 0" />  <!-- 转轴 -->
+            <limit effort="18" velocity="15.707963" />  <!-- 硬件限制 -->
+        </joint>
+
+        <gazebo reference="${wheel_name}_gear">
+            <material>Gazebo/Black</material>
+        </gazebo>
+        <gazebo reference="${wheel_name}_wheel">
+            <material>Gazebo/Black</material>
+        </gazebo>
+    </xacro:macro>
+
+    <xacro:steering_wheel_set wheel_name="rear_steer" wheel_num="-1" />
+    <xacro:steering_wheel_set wheel_name="front_steer" wheel_num="1" />
+
+</robot>

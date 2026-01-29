@@ -1,0 +1,21 @@
+odom_control_frequency: 200    #主函数while循环频率
+v: 0.05                        #在转向时允许的舵轮移动速度
+ang: 1                         #当舵轮角度控制命令与实际角度差比该值大时，底盘停止
+ang_mis: 0.017453292           #导航过程中允许的角度误差
+Tar_xe: 0.5                    #定义导航需要控制的定位精度，后面由自己节点控制
+Tar_ye: 0.5
+
+#导航结束后调整位姿的精度
+tar_adjust_enable: true        #是否调整终点位姿
+x_err: 0.01
+y_err: 0.01
+th_err: 0.015
+
+#导航开始前调整方向
+start_adjust_open: true        #开始导航前是否调整方向
+xt_err: 0.05                   #角度误差
+start_acc: 25
+start_angle_acc: 25
+
+#在导航过程中给出新目标时需要的精度
+new_goal_dis: 2.0

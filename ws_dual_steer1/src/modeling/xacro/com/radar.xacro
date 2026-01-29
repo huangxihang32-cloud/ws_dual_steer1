@@ -1,0 +1,31 @@
+<robot name="dual_steering_wheel" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- 建立雷达的连杆 -->
+    <link name="radar">
+        <visual> <!-- 外貌标签 -->
+            <geometry> <!-- 形状标签 -->
+                <cylinder radius="${radar_radius}" length="${radar_high}" /> <!-- 圆柱标签 -->
+            </geometry>
+
+            <origin xyz="0 0 0" rpy="0 0 0" /> <!-- 连杆偏移标签（设置连杆位置中心） -->
+        </visual>
+        <collision>
+            <geometry> <!-- 形状标签 -->
+                <cylinder radius="${radar_radius}" length="${radar_high}" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </collision>
+        <xacro:cylinder_inertial_matrix m="${m_radar}" r="${radar_radius}" h="${radar_high}" />
+    </link>
+
+    <!-- 建立雷达与深度相机的连接关节 -->
+    <joint name="radar_joint" type="fixed"> <!-- 关节标签 -->
+        <parent link="base_link" /> <!-- 父级标签 -->
+        <child link="radar" /> <!-- 子级标签 -->
+        <origin xyz="0.07 0 ${radar_high/2+base_link_high/2}" rpy="0 0 ${pi}" /> <!-- 偏移量标签 -->
+    </joint>
+
+    <gazebo reference="radar">
+        <material>Gazebo/Black</material>
+    </gazebo>
+</robot>

@@ -1,0 +1,6 @@
+image: /home/hzw/ws_dual_steer1/src/modeling/map/map/map.pgm
+resolution: 0.05
+origin: [-18.3893, -11.2861, 0.0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196

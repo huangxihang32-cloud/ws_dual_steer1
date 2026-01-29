@@ -1,0 +1,8 @@
+prefix=/media/hzw/CHIPFANCIER/ros/new/new/ws_dual_steer1/install
+
+Name: modeling
+Description: Description of modeling
+Version: 0.0.0
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib 
+Requires: geometry_msgs roscpp rospy std_msgs message_runtime

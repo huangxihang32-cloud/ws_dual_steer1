@@ -1,0 +1,8 @@
+<robot name="dual_steering_wheel" xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:include filename="base_footlink.xacro" />
+    <xacro:include filename="base_link.xacro" />
+    <xacro:include filename="steering_wheels.xacro" />
+    <xacro:include filename="support_wheels.xacro" />
+    <xacro:include filename="radar.xacro" />
+    <xacro:include filename="imu.xacro" />
+</robot>

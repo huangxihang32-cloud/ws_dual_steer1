@@ -1,0 +1,5 @@
+<launch>
+  <node pkg="amcl" type="amcl" name="amcl" output="screen">
+    <rosparam command="load" file="$(find modeling)/config/com/amcl.yaml" />
+  </node>
+</launch>

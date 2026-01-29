@@ -1,0 +1,8 @@
+prefix=/media/hzw/CHIPFANCIER/ros/new/new/ws_dual_steer1/devel
+
+Name: global_planner
+Description: Description of global_planner
+Version: 1.17.3
+Cflags: -I/media/hzw/CHIPFANCIER/ros/new/new/ws_dual_steer1/devel/include -I/media/hzw/CHIPFANCIER/ros/new/new/ws_dual_steer1/src/Dowmload_FeaturePack/navigation-noetic-devel/global_planner/include
+Libs: -L${prefix}/lib -lglobal_planner
+Requires: costmap_2d dynamic_reconfigure geometry_msgs nav_core navfn nav_msgs pluginlib roscpp tf2_ros

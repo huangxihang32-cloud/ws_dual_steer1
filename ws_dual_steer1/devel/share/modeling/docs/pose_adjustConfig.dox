@@ -1,0 +1,9 @@
+\subsubsection parameters ROS parameters
+
+Reads and maintains the following parameters on the ROS server
+
+- \b "~pid_locat_Kp" : \b [double] 浮点参数 min: 0.0, default: 1.0, max: 5.0
+- \b "~pid_locat_Ki" : \b [double] 浮点参数 min: 0.0, default: 0.001, max: 1.0
+- \b "~pid_direct_Kp" : \b [double] 浮点参数 min: 0.0, default: 1.0, max: 5.0
+- \b "~pid_direct_Ki" : \b [double] 浮点参数 min: 0.0, default: 0.0005, max: 1.0
+

@@ -1,0 +1,8 @@
+prefix=/media/hzw/CHIPFANCIER/ros/new/new/ws_dual_steer1/devel
+
+Name: move_base
+Description: Description of move_base
+Version: 1.17.3
+Cflags: -I/media/hzw/CHIPFANCIER/ros/new/new/ws_dual_steer1/devel/include -I/media/hzw/CHIPFANCIER/ros/new/new/ws_dual_steer1/src/Dowmload_FeaturePack/navigation-noetic-devel/move_base/include
+Libs: -L${prefix}/lib -lmove_base
+Requires: dynamic_reconfigure geometry_msgs move_base_msgs nav_msgs roscpp

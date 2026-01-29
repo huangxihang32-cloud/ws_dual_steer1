@@ -1,0 +1,12 @@
+<launch>
+
+    <!-- 启动基本仿真功能 -->
+    <include file="$(find modeling)/launch/improve/gazebo.launch" />
+    <!-- 加载地图 -->
+    <node pkg="map_server" type="map_server" name="map_server" args="$(find modeling)/map/map/mymap3.yaml" />
+    <!-- 启动定位功能 -->
+    <include file="$(find cartographer_ros)/launch/dual_steering_wheel/demo_backpack_2d_localization.launch" />
+    <!-- <include file="$(find modeling)/launch/com/amcl.launch" /> -->
+    
+
+</launch>

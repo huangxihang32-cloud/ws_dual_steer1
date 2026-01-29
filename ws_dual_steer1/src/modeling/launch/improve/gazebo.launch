@@ -1,0 +1,31 @@
+<launch>
+    <!-- 添加控制器和pid控制参数 -->
+    <rosparam command="load" file="$(find modeling)/config/improve/joints.yaml" />
+    <!-- 舵轮固定数据导入 -->
+    <rosparam command="load" file="$(find modeling)/config/improve/model.yaml" />
+    
+    <!-- 启动 rviz -->
+    <include file="$(find modeling)/launch/com/rviz.launch" />
+    <!-- 启动 gazebo -->
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="world_name" value="$(find modeling)/map/world/world3.world" />
+    </include>
+    <!-- 在 gazebo 中显示机器人模型 -->
+    <node pkg="gazebo_ros" type="spawn_model" name="model" args="-urdf -model dual_steering_wheel -param robot_description -x 0 -y 0 -z 0"  />
+    <!-- 控制及里程计 -->
+    <node pkg="modeling" type="motion_control" name="motion_control" output="screen" >
+        <rosparam command="load" file="$(find modeling)/config/improve/motion.yaml" />
+    </node>
+
+    <!-- 加载控制器 -->
+    <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false" output="screen" ns="/"
+        args="
+             /dual_steer_state_controller
+             /dual_steer_position_controller
+             /dual_steer_velocity_controller
+    "/>
+
+    <!-- 卡尔曼滤波融合odom、imu -->
+    <!-- <include file="$(find modeling)/launch/robot_localization/robot_localization.launch" /> -->
+    <include file="$(find robot_pose_ekf)/robot_pose_ekf.launch" />
+</launch>

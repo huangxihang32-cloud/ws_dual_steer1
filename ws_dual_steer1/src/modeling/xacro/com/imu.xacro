@@ -1,0 +1,30 @@
+<robot name="dual_steering_wheel" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <link name="imu">
+        <visual> <!-- 外貌标签 -->
+            <geometry> <!-- 形状标签 -->
+                <box size="${imu_lenght} ${imu_wide} ${imu_high}" />
+            </geometry>
+
+            <origin xyz="0 0 0" rpy="0 0 0" /> <!-- 连杆偏移标签（设置连杆位置中心） -->
+        </visual>
+        <collision>
+            <geometry> <!-- 形状标签 -->
+                <box size="${imu_lenght} ${imu_wide} ${imu_high}" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </collision>
+        <xacro:Box_inertial_matrix m="${m_imu}" l="${imu_lenght}" w="${imu_wide}" h="${imu_high}" />
+    </link>
+
+    <!-- 建立雷达与深度相机的连接关节 -->
+    <joint name="imu_joint" type="fixed"> <!-- 关节标签 -->
+        <parent link="base_link" /> <!-- 父级标签 -->
+        <child link="imu" /> <!-- 子级标签 -->
+        <origin xyz="0 0 0" rpy="0 0 0" /> <!-- 偏移量标签 -->
+    </joint>
+
+    <gazebo reference="imu">
+        <material>Gazebo/Black</material>
+    </gazebo>
+</robot>

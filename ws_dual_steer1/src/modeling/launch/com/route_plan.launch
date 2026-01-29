@@ -1,0 +1,9 @@
+<launch>
+    <node pkg="move_base" type="move_base" respawn="false" name="move_base" output="screen" clear_params="true">
+        <rosparam command="load" file="$(find modeling)/config/com/route_plan.yaml" />
+        <rosparam command="load" file="$(find modeling)/config/com/global_costmaps.yaml" ns="global_costmap" />
+        <rosparam command="load" file="$(find modeling)/config/com/local_costmaps.yaml" ns="local_costmap" />
+        <rosparam command="load" file="$(find modeling)/config/com/costmap_common_params.yaml" ns="global_costmap" />
+        <rosparam command="load" file="$(find modeling)/config/com/costmap_common_params.yaml" ns="local_costmap" />
+    </node>
+</launch>

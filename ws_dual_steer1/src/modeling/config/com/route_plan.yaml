@@ -1,0 +1,94 @@
+#move_base参数设置
+base_global_planner: global_planner/GlobalPlanner       #全局路径规划插件全称
+base_local_planner: dwa_local_planner/DWAPlannerROS     #本地路径规划插件全称
+# recovery_behaviors: [{name: conservative_reset, type: clear_costmap_recovery/ClearCostmapRecovery}, {name: rotate_recovery, type: rotate_recovery/RotateRecovery}, {name: aggressive_reset, type: clear_costmap_recovery/ClearCostmapRecovery}]  #恢复行为选择列表
+controller_frequency: 3.18       #控制器控制频率（即cmd_vel命令话题的发布频率）
+recovery_behavior_enabled: true  #恢复行为使能
+clearing_rotation_allowed: false  #清理空间时是否原地旋转
+planner_patience: 3.0            #在执行空间清理操作之前，计划器将等待多长时间（以秒为单位）以尝试找到有效的计划
+controller_patience: 3.5         #在执行空间清除操作之前，控制器在没有接收到有效控制的情况下将等待多长时间（以秒为单位）
+conservative_reset_dist: 3       #空间清除半径（清除半径以外代价地图）
+shutdown_costmaps: false         #当move_base节点处于非活动状态时是否关闭代价地图
+oscillation_timeout: 8.0         #在执行恢复行为之前允许振荡的时间（以秒为单位）。值0.0对应于无限超时
+oscillation_distance: 0.2        #机器人必须移动多远（以米为单位）才能被认为是不振荡的。移动此距离将重置计时器计数至~振荡_超时
+planner_frequency: 0.0           #运行全局规划循环的速率（Hz）。如果频率设置为0.0，则全局计划器将仅在收到新目标或本地计划器报告其路径被阻止时运行
+max_planning_retries: -1         #在执行恢复行为之前允许计划重试的次数。值-1对应于无限次重试
+
+
+#全局路径规划参数设置
+GlobalPlanner:
+  allow_unknown: true            #是否允许规划器创建穿越未知空间的规划，you must also set the track_unknown_space param for that layer to be true, or it will convert all your unknown space to free space (which planner will then happily go right through). 
+  default_tolerance: 0.01        #目标误差
+  visualize_potential: false     #是否可视化通过PointCloud2计算的潜在面积
+  use_dijkstra: true             #选择导航算法,有A*，Dijkstra和navfn
+  use_quadratic: true            #如果为true，则使用电势的二次近似。否则，使用更简单的计算
+  use_grid_path: false           #如果为true，创建一条遵循栅格边界的路径。否则，使用梯度下降法
+  old_navfn_behavior: false      #如果出于某种原因，您希望global_planner准确地反映navfn的行为，请将其设置为true（并使用其他布尔参数的默认值）
+  outline_map: true              #用致命的障碍勾勒出全局代价地图。对于非静态（滚动窗口）全局成本图的使用，需要将其设置为false
+  # publish_potential: true      #dynamic reconfigure
+  # lethal_cost: 253
+  # neutral_cost: 50
+  # cost_factor: 3
+  # orientation_mode: 0
+  # orientation_window_size: 1   #dynamic reconfigure
+
+
+#DWA局部路径规划参数设置
+DWAPlannerROS:
+#Robot Configuration Parameters
+  max_vel_x: 1.0                 #机器人的最大x速度（m/s）
+  min_vel_x: -1.0                #机器人的最小x速度（m/s）
+  max_vel_y: 1.0                 #机器人的最大y速度（m/s）
+  min_vel_y: -1.0                #机器人的最小y速度（m/s）
+  max_vel_trans: 1.0             #机器人最大平移速度的绝对值，单位为m/s
+  min_vel_trans: 0               #机器人最小平移速度的绝对值，单位为m/s
+  max_vel_theta: 0.785398163     #机器人最大旋转速度的绝对值，单位为rad/s
+  min_vel_theta: 0               #机器人最小旋转速度的绝对值，单位为rad/s
+  acc_lim_x: 0.5                 #机器人的x方向加速度极限，单位为米/秒^2
+  acc_lim_y: 0.5                 #机器人的y方向加速度极限，单位为米/秒^2
+  acc_lim_th: 0.392699081        #机器人的旋转加速度极限（弧度/秒^2）
+#Goal Tolerance Parameters
+  yaw_goal_tolerance: 0.017       #控制器实现目标时偏航/旋转的弧度公差
+  xy_goal_tolerance: 0.03        #实现目标时控制器在x&y距离上的公差（以米为单位）
+  latch_xy_goal_tolerance: false #如果目标公差被锁定，如果机器人到达目标xy位置，它将简单地原地旋转，即使在这样做的时候它最终超出了目标公差
+#Forward Simulation Parameters
+  sim_time: 1.7                  #forward-simulate trajectories的时间（以秒为单位）
+  sim_granularity: 0.025         #轨迹上各点之间的步长（以米为单位）
+  vx_samples: 3                  #探索x速度空间时要使用的样本数
+  vy_samples: 3                  #探索y速度空间时要使用的样本数
+  vth_samples: 10                #探索角度速度空间时要使用的样本数 
+  # controller_frequency: 20.0   #在move_base中设置就不用再重复设置
+#Trajectory Scoring Parameters
+  #用于对每条轨迹进行评分的成本函数采用以下形式：
+  # cost =
+  #   path_distance_bias * (distance to path from the endpoint of the trajectory in meters)
+  #   + goal_distance_bias * (distance to local goal from the endpoint of the trajectory in meters)
+  #   + occdist_scale * (maximum obstacle cost along the trajectory in obstacle cost (0-254))
+  path_distance_bias: 60.0       #控制器应在多大程度上保持接近给定路径的权重
+  goal_distance_bias: 24.0       #控制器应尝试达到其local goal的程度的权重也控制速度
+  occdist_scale: 0.01            #控制器应尝试避开障碍物的权重
+  forward_point_distance: 0.325  #从机器人中心点到放置额外记分点的距离，单位为米
+  stop_time_buffer: 0.2          #机器人在碰撞前必须停止的时间，停止时间超过此值才能将轨迹视为有效（以秒为单位）
+  scaling_speed: 0.25            #开始缩放机器人足迹的速度的绝对值，单位为m/s
+  max_scaling_factor: 0.2        #通过以下方式缩放机器人足迹的最大因素
+  publish_cost_grid: false       #是否发布计划员在计划时将使用的成本网格。如果为true，则~<name>/cost_cloud主题上将提供sensor_msgs/PointCloud2。每个点云表示成本网格，并为每个单独的评分函数组件以及每个单元格的总成本提供一个字段，同时考虑评分参数。
+#Oscillation Prevention Parameters
+  oscillation_reset_dist: 0.3   #在重置振荡标志之前，机器人必须行进多远（以米为单位）
+#Global Plan Parameters
+  prune_plan: true               #定义在机器人沿路径移动时是否删除计划。如果设置为true，一旦机器人经过它们一米，点被删除
+
+
+#恢复行为参数设置
+ClearCostmapRecovery:
+  reset_distance: 3.0            #以机器人姿势为中心的正方形边的长度，当成本图恢复为静态图时，在该边之外的障碍物将从成本图中移除
+RotateRecovery:
+#RotateRecovery Parameters
+  sim_granularity: 0.017453293   #检查原地旋转是否安全时，检查障碍物之间的距离（以弧度为单位）。默认为1度。
+  frequency: 50                #向移动基站发送速度命令的频率（HZ）
+#TrajectoryPlannerROS Parameters
+# 这些参数在使用base_local_planner:：TrajectoryPlannerROS本地计划器时已经设置，如果导航堆栈使用不同的本地计划器，则只需要为rotate_recovery:：RotateRecovery恢复行为显式设置这些参数。
+TrajectoryPlannerROS:
+  yaw_goal_tolerance: 0.05       #控制器实现目标时偏航/旋转的弧度公差
+  acc_lim_theta: 0.0     #机器人的旋转加速度极限（弧度/秒^2）
+  max_vel_theta: 0.0     #底座允许的最大旋转速度（弧度/秒）
+  min_in_place_vel_theta: 0.0    #原地旋转时底座允许的最小旋转速度，单位为弧度/秒

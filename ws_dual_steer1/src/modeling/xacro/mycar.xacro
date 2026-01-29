@@ -1,0 +1,5 @@
+<robot name="dual_steering_wheel" xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:include filename="sim/common_inertia.xacro" />
+    <xacro:include filename="com/com.xacro" />
+    <xacro:include filename="sim/sim.xacro" />
+</robot>

@@ -1,0 +1,8 @@
+<launch>
+
+    <!-- 定位 -->
+    <include file="$(find modeling)/launch/improve/location.launch" />
+    <!-- 导航 -->
+    <include file="$(find modeling)/launch/com/route_plan.launch" />
+
+</launch>

@@ -1,0 +1,37 @@
+inverted_laser: false        #使用变换数据）激光是正面朝上（扫描按CCW顺序）还是正面朝下（扫描按CW顺序）？
+throttle_scans: 1            #处理每多次扫描中的1次（将其设置为更高的数字以跳过更多扫描）
+base_frame: "base_footlink"  #机器人基本坐标系
+map_frame: "map"           #全局地图坐标系
+odom_frame: "odom"         #里程计坐标系
+map_update_interval: 0.5   #地图更新之间的间隔时间（以秒为单位）。降低这个数字会更频繁地更新占用率网格，代价是计算负载更大
+maxUrange: 14              #激光雷达的最大可用范围
+sigma: 0.05                #希望端点匹配使用的西格玛
+kernelSize: 1              #在其中查找对应关系的内核
+lstep: 0.05                #转换中的优化步骤
+astep: 0.05                #旋转中的优化步骤
+iterations: 5              #扫描匹配器的迭代次数
+lsigma: 0.075              #用于似然计算的波束的西格玛
+ogain: 3.0                 #评估可能性时要使用的增益，用于平滑重新采样效果
+lskip: 0                   #每次扫描中要跳过的光束数。只获取第（n+1）条激光光线以计算匹配（0=获取所有光线）
+minimumScore: 0.0          #考虑扫描结果匹配良好的最低分数。当使用范围有限（例如5米）的激光扫描仪时，可以避免在大型开放空间中进行跳跃姿势估计。分数高达600+，例如，当遇到跳跃估计问题时，可以尝试50分
+srr: 0.1                   #各个函数误差
+srt: 0.2
+str: 0.1
+stt: 0.2                   #各个函数误差
+linearUpdate: 1.0          #每次机器人平移这么远时都要处理一次扫描
+angularUpdate: 0.5         #每次机器人旋转这么远时都要处理一次扫描
+temporalUpdate: 3.0        #如果上次处理的扫描时间老于更新时间，则处理扫描。小于零的值将关闭基于时间的更新
+resampleThreshold: 0.5     #基于Neff的重采样阈值
+particles: 30              #过滤器中的粒子数
+xmin: -100.0               #初始地图尺寸（米）
+ymin: -100.0
+xmax: 100.0
+ymax: 100.0                #初始地图尺寸（米）
+delta: 0.05                #地图分辨率（以米/占用网格块为单位）
+llsamplerange: 0.01        #likelihood的转换采样范围
+llsamplestep: 0.01         #likelihood的转换采样步骤
+lasamplerange: 0.005       #likelihood的角度采样范围
+lasamplestep: 0.005        #likelihood的角度采样步骤
+transform_publish_period: 0.01    #转换发布之间的间隔时间（以秒为单位）。若要禁用广播转换，请设置为0
+occ_thresh: 0.6                   #gmapping占用值的阈值。具有较大占用率的单元被认为被占用（即，在得到的sensor_msgs/LaserScan中设置为100）
+maxRange: 15.0                    #传感器的最大范围。如果传感器范围内没有障碍物的区域应在地图中显示为自由空间，则设置maxUrange<实际传感器的最大范围<=maxRange

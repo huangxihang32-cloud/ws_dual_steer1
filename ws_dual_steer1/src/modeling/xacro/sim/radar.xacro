@@ -1,0 +1,34 @@
+<robot name="dual_steering_wheel" xmlns:xacro="http://wiki.ros.org/xacro">
+  <gazebo reference="radar">
+    <sensor type="ray" name="rplidar">
+      <pose>0 0 0 0 0 0</pose>
+      <visualize>false</visualize>
+      <update_rate>15</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>720</samples>
+            <resolution>1</resolution>
+            <min_angle>0.78539815</min_angle>
+            <max_angle>5.49778805</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.1</min>
+          <max>15.0</max>
+          <resolution>0.01</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.004</stddev>
+        </noise>
+      </ray>
+      <plugin name="gazebo_rplidar" filename="libgazebo_ros_laser.so">
+        <topicName>scan</topicName>
+        <frameName>radar</frameName>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+</robot>
